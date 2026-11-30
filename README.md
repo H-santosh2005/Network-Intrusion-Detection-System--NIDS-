@@ -38,7 +38,7 @@ git push -u origin main
 Render hosts only the simulation dashboard; real Snort sniffing cannot run on Render.
 1. Push the project to GitHub (above).
 2. render.com > New > Web Service > connect the GitHub repo.
-3. Runtime Python, Build `pip install -r requirements.txt`, Start `gunicorn --chdir backend app:app`
+3. Runtime Python, Build `pip install -r requirements.txt`, Start `gunicorn --chdir backend --bind 0.0.0.0:$PORT app:app`
    (or use New > Blueprint, which reads render.yaml). Free plan, then Deploy.
 4. Open the `https://<name>.onrender.com` URL. Free services sleep after inactivity (first load is slow).
 Skipping Render is fine: put the GitHub link and a screenshot on your resume.
